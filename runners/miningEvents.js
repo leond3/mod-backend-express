@@ -6,7 +6,7 @@ import {devLog} from "../utils/logging.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const WEBHOOK_URL = process.env.WEBHOOK_URL;
+const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 const API_URL = 'https://api.soopy.dev/skyblock/chevents/get';
 const DATA_DIR = path.join(__dirname, './data');
 const CACHE_FILE = path.join(DATA_DIR, 'event_cache.json');
@@ -135,7 +135,7 @@ async function postToWebhook(region, eventName) {
             ? `<@&${roleId}> ${region.replaceAll('_', ' ')} event: **${eventName.replaceAll('_', ' ')}** has started!`
             : `${region.replaceAll('_', ' ')} event started: **${eventName.replaceAll('_', ' ')}**`;
 
-        const res = await fetch(WEBHOOK_URL, {
+        const res = await fetch(DISCORD_WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ content }),
@@ -174,8 +174,8 @@ async function main() {
 }
 
 export default function setup() {
-    if (!WEBHOOK_URL) {
-        console.error("WEBHOOK_URL is not defined!");
+    if (!DISCORD_WEBHOOK_URL) {
+        console.error("DISCORD_WEBHOOK_URL is not defined!");
         return;
     }
 
